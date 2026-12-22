@@ -173,13 +173,35 @@
   const minQuantity = Number(quantityInput.getAttribute('min'));
   const maxQuantity = Number(quantityInput.getAttribute('max'));
   const won = new Intl.NumberFormat('ko-KR');
+  const priceDetail = productConfig.querySelector('[data-price-detail]');
+  const discountTiers = [...productConfig.querySelectorAll('[data-discount-quantity]')].map(row => ({
+    row,
+    quantity: Number(row.dataset.discountQuantity),
+    percent: Number(row.dataset.discountPercent)
+  })).sort((a, b) => b.quantity - a.quantity);
+  const calculatePrice = quantity => {
+    const percent = discountTiers.find(tier => quantity >= tier.quantity)?.percent ?? 0;
+    const regularTotal = unitPrice * quantity;
+    const total = Math.round(regularTotal * (100 - percent) / 100);
+    return { percent, total, saving: regularTotal - total, perBox: total / quantity };
+  };
+  discountTiers.forEach(({ row, quantity }) => {
+    const price = calculatePrice(quantity);
+    row.querySelector('[data-regular-total]').textContent = `${won.format(unitPrice * quantity)}원`;
+    row.querySelector('[data-bundle-total]').textContent = `${won.format(price.total)}원`;
+    row.querySelector('[data-bundle-unit]').textContent = `${won.format(price.perBox)}원`;
+    row.querySelector('[data-bundle-saving]').textContent = `총 ${won.format(price.saving)}원 절약`;
+  });
   let productQuantity = 1;
   const renderProductPrice = (quantity, message = '') => {
     productQuantity = quantity;
     quantityInput.value = String(quantity);
     quantityInput.removeAttribute('aria-invalid');
     quantityFeedback.textContent = message;
-    totalValue.textContent = won.format(unitPrice * quantity);
+    const price = calculatePrice(quantity);
+    totalValue.textContent = won.format(price.total);
+    priceDetail.textContent = `${quantity}박스 · 박스당 ${won.format(price.perBox)}원`;
+    if (price.percent) priceDetail.textContent += ` · ${price.percent}% 할인으로 ${won.format(price.saving)}원 절약`;
     totalUnit.hidden = false;
     quantityButtons[0].disabled = quantity <= minQuantity;
     quantityButtons[1].disabled = quantity >= maxQuantity;
@@ -192,6 +214,7 @@
       quantityFeedback.textContent = `수량은 ${minQuantity}~${maxQuantity} 사이의 정수로 입력해 주세요.`;
       totalValue.textContent = '수량 확인';
       totalUnit.hidden = true;
+      priceDetail.textContent = '';
     }
   });
   quantityInput.addEventListener('change', () => {

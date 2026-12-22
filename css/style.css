@@ -1628,6 +1628,54 @@ input:focus-visible, [tabindex]:focus-visible {
   color: var(--muted);
   margin-top: 2px;
 }
+.price-comparison {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  margin-top: 24px;
+  font-size: 14px;
+  line-height: 1.65;
+  font-variant-numeric: tabular-nums;
+}
+.price-comparison caption {
+  text-align: left;
+  font-size: 16px;
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+.price-comparison th, .price-comparison td {
+  padding: 12px 4px;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+  vertical-align: middle;
+}
+.price-comparison th:first-child {
+  width: 24%;
+  text-align: left;
+}
+.price-comparison thead th {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--muted);
+}
+.price-comparison small, .price-comparison del, .price-comparison strong {
+  display: block;
+}
+.price-comparison small, .price-comparison del {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted);
+}
+.price-comparison strong {
+  font-weight: 600;
+}
+.selected-price-detail {
+  margin-top: 8px;
+  text-align: right;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--muted);
+}
 .quantity-row {
   display: flex;
   align-items: center;

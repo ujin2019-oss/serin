@@ -107,13 +107,22 @@
           </fieldset>
           <p class="unit-price-row"><span>1박스 기준 </span><strong>49,000<span>원</span></strong></p>
           <p class="per-stick-price">1포당 약 1,633원</p>
+          <table class="price-comparison">
+            <caption>함께할수록 가벼워지는 루틴</caption>
+            <thead><tr><th scope="col">구성</th><th scope="col">총 금액</th><th scope="col">박스당 가격</th></tr></thead>
+            <tbody>
+              <tr data-discount-quantity="2" data-discount-percent="10"><th scope="row">2박스<small>10% 할인</small></th><td><del data-regular-total>98,000원</del><strong data-bundle-total>88,200원</strong></td><td><strong data-bundle-unit>44,100원</strong><small data-bundle-saving>총 9,800원 절약</small></td></tr>
+              <tr data-discount-quantity="3" data-discount-percent="15"><th scope="row">3박스<small>15% 할인</small></th><td><del data-regular-total>147,000원</del><strong data-bundle-total>124,950원</strong></td><td><strong data-bundle-unit>41,650원</strong><small data-bundle-saving>총 22,050원 절약</small></td></tr>
+            </tbody>
+          </table>
           <div class="quantity-row">
             <label for="product-quantity">수량 <span>박스</span></label>
             <div class="quantity-stepper"><button type="button" data-quantity-step="-1" aria-label="수량 한 박스 줄이기" disabled>−</button><input id="product-quantity" type="number" inputmode="numeric" min="1" max="99" step="1" value="1" aria-describedby="quantity-hint quantity-feedback"><button type="button" data-quantity-step="1" aria-label="수량 한 박스 늘리기">+</button></div>
           </div>
-          <p id="quantity-hint" class="quantity-hint">박스 수량을 바꾸어 금액을 확인하세요.</p>
+          <p id="quantity-hint" class="quantity-hint">2박스 10% · 3박스 이상 15% 할인이 적용됩니다.</p>
           <p id="quantity-feedback" class="quantity-feedback" aria-live="polite"></p>
           <div class="product-total"><span>선택 금액 </span><output id="product-total" for="product-quantity" aria-live="polite" aria-atomic="true"><span data-total-value="">49,000</span><span data-total-unit="">원</span></output></div>
+          <p class="selected-price-detail" data-price-detail>1박스 · 박스당 49,000원</p>
         </div>
         <button class="button button-dark full-width product-primary-cta" data-open="product-dialog">제품 상세정보 보기 <span aria-hidden="true">↗</span></button>
         
